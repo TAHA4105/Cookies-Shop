@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>كوكيز المناسبات - كوكيزي</title>
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --light-pink: #FFB6C1;
+            --dark-pink: #FF1493;
+            --light-brown: #D2B48C;
+            --dark-brown: #8B4513;
+            --off-white: #FFF8F0;
+            --white: #FFFFFF;
+            --black: #000000;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'El Messiri', sans-serif;
+        }
+        
+        html {
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+            color: var(--black);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            line-height: 1.6;
+        }
+        
+        /* تصميم الهيدر المحسن */
+        .floating-header {
+            position: fixed;
+            top: 15px;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(255, 20, 147, 0.15);
+            border: 2px solid var(--light-pink);
+            animation: slideDown 0.8s ease;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-pink);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--dark-pink), var(--light-pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            color: white;
+            font-size: 1.2rem;
+            animation: rotate 15s linear infinite;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.25);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: var(--transition);
+            position: relative;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--dark-pink);
+            background: rgba(255, 20, 147, 0.08);
+        }
+        
+        .nav-links a.active {
+            color: var(--dark-pink);
+            background: rgba(255, 20, 147, 0.12);
+        }
+
+        /* قائمة الهاتف المحسنة */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--dark-pink);
+            cursor: pointer;
+            padding: 6px;
+            transition: var(--transition);
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 280px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--light-pink) 100%);
+            z-index: 999;
+            padding: 80px 20px 30px;
+            transition: var(--transition);
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.1);
+            border-right: 2px solid var(--light-pink);
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            left: 0;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 25px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--dark-pink);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 1002;
+        }
+
+        .mobile-nav-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 14px 18px;
+            border-radius: 12px;
+            transition: var(--transition);
+            display: block;
+            text-align: right;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--light-pink);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-nav-links a:hover,
+        .mobile-nav-links a.active {
+            color: var(--dark-pink);
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateX(3px);
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.15);
+        }
+        
+        /* واجهة ترحيبية محسنة */
+        .welcome-hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--light-pink) 100%);
+        }
+        
+        .welcome-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .welcome-text {
+            animation: fadeInUp 1s ease;
+        }
+        
+        .welcome-title {
+            font-size: clamp(2.3rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--dark-pink), var(--light-brown));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .welcome-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--dark-pink), var(--light-pink));
+            border-radius: 2px;
+        }
+        
+        .welcome-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: var(--black);
+            margin-bottom: 30px;
+            line-height: 1.7;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+        
+        .welcome-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .welcome-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 10px 18px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.1);
+            border: 1px solid var(--light-pink);
+        }
+        
+        .welcome-feature i {
+            color: var(--dark-pink);
+            font-size: 1.1rem;
+        }
+        
+        .welcome-feature span {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        
+        .btn {
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--dark-pink), var(--light-pink));
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark-pink);
+            border: 2px solid var(--dark-pink);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 20, 147, 0.08);
+            transform: translateY(-5px);
+        }
+        
+        .welcome-visual {
+            position: relative;
+            height: 320px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .cookie-showcase {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .main-cookie-box {
+            width: 240px;
+            height: 180px;
+            background: linear-gradient(135deg, var(--light-brown), var(--dark-brown));
+            border-radius: 25px;
+            box-shadow: 
+                0 25px 60px rgba(139, 69, 19, 0.3),
+                inset 0 -10px 20px rgba(0,0,0,0.15),
+                inset 0 10px 20px rgba(255,255,255,0.4);
+            border: 5px solid var(--light-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+            transform: rotate(-5deg);
+        }
+        
+        .cookie-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            right: 0;
+        }
+        
+        .decorative-cookie {
+            position: absolute;
+            background: var(--dark-brown);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .decorative-cookie:nth-child(1) { width: 45px; height: 45px; top: 10%; right: 5%; animation-delay: 0s; }
+        .decorative-cookie:nth-child(2) { width: 35px; height: 35px; top: 60%; right: 15%; animation-delay: 1s; }
+        .decorative-cookie:nth-child(3) { width: 55px; height: 55px; bottom: 15%; left: 10%; animation-delay: 2s; }
+        .decorative-cookie:nth-child(4) { width: 40px; height: 40px; top: 25%; left: 5%; animation-delay: 3s; }
+        .decorative-cookie:nth-child(5) { width: 30px; height: 30px; bottom: 40%; right: 5%; animation-delay: 4s; }
+        
+        .decorative-cookie::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--light-pink);
+            border-radius: 50%;
+            top: 20%;
+            right: 20%;
+        }
+        
+        /* قسم كوكيز المناسبات - تصميم محسن للشاشات الصغيرة */
+        .occasions-section {
+            padding: 100px 0;
+            background: var(--off-white);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--dark-pink);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--black);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+            opacity: 0.8;
+        }
+        
+        .occasions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .occasions-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        /* كروت محسنة للشاشات الصغيرة - أقصر وأكثر تناسقاً */
+        .occasion-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.15);
+            transition: var(--transition);
+            position: relative;
+            border: 2px solid var(--light-pink);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .occasion-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(139, 69, 19, 0.25);
+            border-color: var(--dark-pink);
+        }
+        
+        .occasion-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--dark-pink);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(255, 20, 147, 0.3);
+            font-size: 0.8rem;
+        }
+        
+        .occasion-image {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .occasion-content {
+            padding: 18px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .occasion-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--dark-pink);
+            line-height: 1.3;
+            height: 2.6em;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .occasion-content p {
+            color: var(--black);
+            margin-bottom: 12px;
+            line-height: 1.4;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            flex-grow: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            min-height: 2.8em;
+        }
+        
+        .occasion-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        
+        .feature-tag {
+            background: var(--off-white);
+            color: var(--dark-brown);
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid var(--light-pink);
+            white-space: nowrap;
+        }
+        
+        .occasion-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-brown);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .original-price {
+            font-size: 1rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .occasion-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .btn-small-primary {
+            background: linear-gradient(135deg, var(--dark-pink), var(--light-pink));
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 20, 147, 0.3);
+        }
+        
+        .btn-small-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 20, 147, 0.4);
+        }
+        
+        .btn-small-secondary {
+            background: transparent;
+            color: var(--dark-pink);
+            border: 1.5px solid var(--dark-pink);
+        }
+        
+        .btn-small-secondary:hover {
+            background: rgba(255, 20, 147, 0.08);
+            transform: translateY(-2px);
+        }
+        
+        /* قسم لماذا تختار كوكيز المناسبات - تصميم محسن */
+        .why-choose-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--light-pink) 100%);
+            position: relative;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.1);
+            transition: var(--transition);
+            border-right: 3px solid var(--dark-pink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(255, 20, 147, 0.2);
+        }
+        
+        .feature-card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--dark-pink), var(--light-pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.6rem;
+            margin: 0 auto 20px;
+            box-shadow: 0 6px 15px rgba(255, 20, 147, 0.3);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--dark-pink);
+        }
+        
+        .feature-card p {
+            color: var(--black);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        
+        /* الفوتر المحسن */
+        .footer {
+            background: linear-gradient(135deg, var(--dark-brown), var(--black));
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--light-pink);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-pink);
+            padding-right: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 182, 193, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        
+        .social-links a:hover {
+            background: var(--dark-pink);
+            transform: translateY(-2px);
+        }
+        
+        /* الرسوم المتحركة */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(8deg);
+            }
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* ========== التعديلات للشاشات الصغيرة فقط - أقل من 768px ========== */
+        @media (max-width: 767px) {
+            /* جعل 2 كرت في كل صف للشاشات الصغيرة */
+            .occasions-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            
+            .occasion-card {
+                margin: 0;
+                border-radius: 15px;
+            }
+            
+            .occasion-content {
+                padding: 12px;
+            }
+            
+            .occasion-content h3 {
+                font-size: 1rem;
+                margin-bottom: 6px;
+                height: 2.4em;
+            }
+            
+            .occasion-content p {
+                font-size: 0.8rem;
+                margin-bottom: 10px;
+                line-height: 1.3;
+                min-height: 2.6em;
+            }
+            
+            .occasion-price {
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+            }
+            
+            .original-price {
+                font-size: 0.9rem;
+            }
+            
+            .occasion-actions {
+                flex-direction: column;
+                gap: 6px;
+            }
+            
+            .btn-small {
+                padding: 7px 12px;
+                font-size: 0.8rem;
+                border-radius: 15px;
+            }
+            
+            .occasion-image {
+                height: 120px;
+            }
+            
+            .feature-tag {
+                font-size: 0.7rem;
+                padding: 3px 6px;
+            }
+            
+            .occasion-badge {
+                top: 8px;
+                left: 8px;
+                padding: 4px 8px;
+                font-size: 0.75rem;
+            }
+            
+            .welcome-hero {
+                padding: 100px 0 60px;
+                min-height: 85vh;
+            }
+            
+            .welcome-features {
+                gap: 8px;
+            }
+            
+            .welcome-feature {
+                padding: 6px 10px;
+            }
+            
+            .welcome-feature span {
+                font-size: 0.8rem;
+            }
+            
+            .cta-buttons {
+                gap: 10px;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.95rem;
+            }
+            
+            .occasions-section {
+                padding: 70px 0;
+            }
+            
+            .why-choose-section {
+                padding: 70px 0;
+            }
+            
+            .footer {
+                padding: 50px 0 25px;
+            }
+            
+            .mobile-nav-links {
+                gap: 10px;
+            }
+            
+            .mobile-nav-links a {
+                padding: 12px 15px;
+                font-size: 1rem;
+            }
+            
+            .feature-card {
+                padding: 20px 15px;
+            }
+            
+            .feature-card-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.4rem;
+                margin-bottom: 15px;
+            }
+            
+            .feature-card h3 {
+                font-size: 1.2rem;
+            }
+            
+            .feature-card p {
+                font-size: 0.9rem;
+            }
+            
+            .main-cookie-box {
+                width: 180px;
+                height: 130px;
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                margin-bottom: 40px;
+            }
+            
+            .section-title h2 {
+                margin-bottom: 10px;
+            }
+        }
+        
+        /* ========== التصميم المتجاوب - شاشات متوسطة ========== */
+        @media (min-width: 768px) {
+            .welcome-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+                text-align: right;
+            }
+            
+            .welcome-visual {
+                height: 380px;
+            }
+            
+            .main-cookie-box {
+                width: 280px;
+                height: 200px;
+                font-size: 1.7rem;
+            }
+            
+            /* عرض كرتين في كل صف على الشاشات المتوسطة */
+            .occasions-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .occasion-content {
+                padding: 20px;
+            }
+            
+            .occasion-content h3 {
+                font-size: 1.3rem;
+            }
+            
+            .occasion-content p {
+                font-size: 0.9rem;
+            }
+            
+            .occasion-price {
+                font-size: 1.4rem;
+            }
+            
+            .occasion-image {
+                height: 180px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 50px;
+            }
+        }
+        
+        /* ========== التصميم المتجاوب - شاشات كبيرة ========== */
+        @media (min-width: 1024px) {
+            .welcome-title {
+                font-size: 3.8rem;
+            }
+            
+            /* عرض 3 كروت في كل صف على الشاشات الكبيرة */
+            .occasions-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+            
+            .occasion-card {
+                border-radius: 20px;
+            }
+            
+            .occasion-content {
+                padding: 25px;
+            }
+            
+            .occasion-content h3 {
+                font-size: 1.4rem;
+            }
+            
+            .occasion-content p {
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+            
+            .occasion-price {
+                font-size: 1.5rem;
+            }
+            
+            .occasion-image {
+                height: 200px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 30px;
+            }
+            
+            .feature-card {
+                padding: 35px 25px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .nav-links {
+                display: flex;
+            }
+        }
+        
+        /* إخفاء القائمة العادية في الهاتف */
+        @media (max-width: 1023px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- الهيدر - نفس التصميم -->
+    <header class="floating-header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-cookie-bite"></i>
+                </div>
+                كوكيزي
+            </a>
+            <nav class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="Family-Box.html">البوكسات العائلية</a></li>
+                <li><a href="Cookies-for-occasions.html" class="active">كوكيز المناسبات</a></li>
+                <li><a href="index.html#products">المنتجات</a></li>
+                <li><a href="index.html#contact">اتصل بنا</a></li>
+            </nav>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- قائمة الهاتف - نفس التصميم -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="Family-Box.html">البوكسات العائلية</a></li>
+            <li><a href="Cookies-for-occasions.html" class="active">كوكيز المناسبات</a></li>
+            <li><a href="index.html#products">المنتجات</a></li>
+            <li><a href="index.html#contact">اتصل بنا</a></li>
+        </ul>
+    </div>
+
+    <!-- واجهة ترحيبية جديدة ومختلفة -->
+    <section class="welcome-hero">
+        <div class="welcome-container">
+            <div class="welcome-text">
+                <h1 class="welcome-title">كوكيز المناسبات<br>احتفال في كل قضمة!</h1>
+                <p class="welcome-subtitle">
+                    اكتشف تشكيلتنا المميزة من كوكيز المناسبات المصممة خصيصاً لأعيادكم واحتفالاتكم. 
+                    تصاميم فريدة ونكهات مميزة تناسب كل مناسبة خاصة.
+                </p>
+                
+                <div class="welcome-features">
+                    <div class="welcome-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>تصاميم مخصصة</span>
+                    </div>
+                    <div class="welcome-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>توصيل مجاني</span>
+                    </div>
+                    <div class="welcome-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>جودة فاخرة</span>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="#occasions" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i>
+                        اطلب الآن
+                    </a>
+                    <a href="#why-choose" class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        المميزات
+                    </a>
+                </div>
+            </div>
+            <div class="welcome-visual">
+                <div class="cookie-showcase">
+                    <div class="main-cookie-box">
+                        كوكيز المناسبات
+                    </div>
+                    <div class="cookie-decoration">
+                        <div class="decorative-cookie"></div>
+                        <div class="decorative-cookie"></div>
+                        <div class="decorative-cookie"></div>
+                        <div class="decorative-cookie"></div>
+                        <div class="decorative-cookie"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم كوكيز المناسبات الجديد -->
+    <section id="occasions" class="occasions-section">
+        <div class="section-title">
+            <h2>تشكيلة كوكيز المناسبات</h2>
+            <p>اختر التصميم المناسب لمناسبتك الخاصة من بين تشكيلتنا المميزة</p>
+        </div>
+        <div class="occasions-container">
+            <div class="occasions-grid">
+                <!-- المناسبة الأولى -->
+                <div class="occasion-card">
+                    <div class="occasion-badge">الأكثر طلباً</div>
+                    <div class="occasion-image" style="background-image: url('https://images.unsplash.com/photo-1514517220017-8ce97a34a7b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                    <div class="occasion-content">
+                        <h3>كوكيز حفلات الزفاف</h3>
+                        <p>تصميمات فاخرة ومميزة لحفلات الزفاف، بألوان وأنماط راقية.</p>
+                        
+                        <div class="occasion-features">
+                            <span class="feature-tag">تصميم فاخر</span>
+                            <span class="feature-tag">ألوان ذهبية</span>
+                        </div>
+                        
+                        <div class="occasion-price">
+                            <span class="original-price">140 ر.س</span>
+                            115 ر.س
+                        </div>
+                        
+                        <div class="occasion-actions">
+                            <button class="btn-small btn-small-primary">
+                                <i class="fas fa-cart-plus"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-small btn-small-secondary">
+                                <i class="fas fa-eye"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المناسبة الثانية -->
+                <div class="occasion-card">
+                    <div class="occasion-badge">جديد</div>
+                    <div class="occasion-image" style="background-image: url('https://images.unsplash.com/photo-1535254973040-607b474cb50d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                    <div class="occasion-content">
+                        <h3>كوكيز أعياد الميلاد</h3>
+                        <p>تصميمات ملونة ومبهجة لأعياد الميلاد، مع إمكانية تخصيص الأسماء.</p>
+                        
+                        <div class="occasion-features">
+                            <span class="feature-tag">ألوان زاهية</span>
+                            <span class="feature-tag">تخصيص الأسماء</span>
+                        </div>
+                        
+                        <div class="occasion-price">
+                            <span class="original-price">95 ر.س</span>
+                            80 ر.س
+                        </div>
+                        
+                        <div class="occasion-actions">
+                            <button class="btn-small btn-small-primary">
+                                <i class="fas fa-cart-plus"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-small btn-small-secondary">
+                                <i class="fas fa-eye"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المناسبة الثالثة -->
+                <div class="occasion-card">
+                    <div class="occasion-badge">مميز</div>
+                    <div class="occasion-image" style="background-image: url('https://images.unsplash.com/photo-1576402187878-974f70c890a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                    <div class="occasion-content">
+                        <h3>كوكيز التخرج</h3>
+                        <p>احتفل بنجاحك مع كوكيز مصمم خصيصاً لحفلات التخرج والنجاح.</p>
+                        
+                        <div class="occasion-features">
+                            <span class="feature-tag">تصميم تخرج</span>
+                            <span class="feature-tag">تخصيص الشعارات</span>
+                        </div>
+                        
+                        <div class="occasion-price">
+                            <span class="original-price">110 ر.س</span>
+                            90 ر.س
+                        </div>
+                        
+                        <div class="occasion-actions">
+                            <button class="btn-small btn-small-primary">
+                                <i class="fas fa-cart-plus"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-small btn-small-secondary">
+                                <i class="fas fa-eye"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المناسبة الرابعة -->
+                <div class="occasion-card">
+                    <div class="occasion-badge">عرض خاص</div>
+                    <div class="occasion-image" style="background-image: url('https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                    <div class="occasion-content">
+                        <h3>كوكيز رمضان</h3>
+                        <p>تصميمات إسلامية راقية تناسب شهر رمضان المبارك والأعياد الدينية.</p>
+                        
+                        <div class="occasion-features">
+                            <span class="feature-tag">تصاميم إسلامية</span>
+                            <span class="feature-tag">مناسبة للهدايا</span>
+                        </div>
+                        
+                        <div class="occasion-price">
+                            <span class="original-price">85 ر.س</span>
+                            70 ر.س
+                        </div>
+                        
+                        <div class="occasion-actions">
+                            <button class="btn-small btn-small-primary">
+                                <i class="fas fa-cart-plus"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-small btn-small-secondary">
+                                <i class="fas fa-eye"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المناسبة الخامسة -->
+                <div class="occasion-card">
+                    <div class="occasion-badge">حصري</div>
+                    <div class="occasion-image" style="background-image: url('https://images.unsplash.com/photo-1535141192574-5d4897c12636?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                    <div class="occasion-content">
+                        <h3>كوكيز الأعياد الوطنية</h3>
+                        <p>احتفل باليوم الوطني مع كوكيز مصمم بألوان العلم السعودي.</p>
+                        
+                        <div class="occasion-features">
+                            <span class="feature-tag">ألوان العلم</span>
+                            <span class="feature-tag">تصميم وطني</span>
+                        </div>
+                        
+                        <div class="occasion-price">
+                            <span class="original-price">100 ر.س</span>
+                            85 ر.س
+                        </div>
+                        
+                        <div class="occasion-actions">
+                            <button class="btn-small btn-small-primary">
+                                <i class="fas fa-cart-plus"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-small btn-small-secondary">
+                                <i class="fas fa-eye"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المناسبة السادسة -->
+                <div class="occasion-card">
+                    <div class="occasion-badge">جديد</div>
+                    <div class="occasion-image" style="background-image: url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                    <div class="occasion-content">
+                        <h3>كوكيز حفلات التكريم</h3>
+                        <p>تصميمات أنيقة تناسب حفلات التكريم والمناسبات الرسمية.</p>
+                        
+                        <div class="occasion-features">
+                            <span class="feature-tag">تصميم رسمي</span>
+                            <span class="feature-tag">تخصيص الشعارات</span>
+                        </div>
+                        
+                        <div class="occasion-price">
+                            <span class="original-price">120 ر.س</span>
+                            100 ر.س
+                        </div>
+                        
+                        <div class="occasion-actions">
+                            <button class="btn-small btn-small-primary">
+                                <i class="fas fa-cart-plus"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-small btn-small-secondary">
+                                <i class="fas fa-eye"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم لماذا تختار كوكيز المناسبات الجديد -->
+    <section id="why-choose" class="why-choose-section">
+        <div class="section-title">
+            <h2>لماذا تختار كوكيز المناسبات؟</h2>
+            <p>اكتشف المميزات التي تجعل كوكيزنا الأفضل لمناسباتك الخاصة</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-card-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3>تصاميم مخصصة</h3>
+                <p>نصمم كوكيز مخصص يناسب مناسبتك بدقة مع إضافة تفاصيلك الشخصية</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-card-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3>توصيل سريع</h3>
+                <p>توصيل مجاني خلال 24 ساعة مع الحفاظ على نضارة وجودة الكوكيز</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-card-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3>تغليف فاخر</h3>
+                <p>تصميمات تغليف مبتكرة وفاخرة تناسب الهدايا والمناسبات الخاصة</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-card-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>جودة مضمونة</h3>
+                <p>نستخدم أفضل المكونات الطبيعية لضمان الجودة والطعم المميز</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر المحسن -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>كوكيزي</h3>
+                <p>نقدم لكم أطيب الكوكيز الطازجة المصنوعة يدوياً بأفضل المكونات الطبيعية.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-snapchat"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="Family-Box.html"><i class="fas fa-box"></i> البوكسات العائلية</a></li>
+                    <li><a href="Cookies-for-occasions.html"><i class="fas fa-calendar-alt"></i> كوكيز المناسبات</a></li>
+                    <li><a href="index.html#products"><i class="fas fa-cookie-bite"></i> المنتجات</a></li>
+                    <li><a href="index.html#contact"><i class="fas fa-phone"></i> اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>معلومات الاتصال</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> الرياض، السعودية</a></li>
+                    <li><a href="tel:+966501234567"><i class="fas fa-phone"></i> +966 50 123 4567</a></li>
+                    <li><a href="mailto:info@cookizy.com"><i class="fas fa-envelope"></i> info@cookizy.com</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // التحكم في قائمة الهاتف
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavClose = document.querySelector('.mobile-nav-close');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-links a');
+
+        // فتح القائمة
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.style.display = 'block';
+            setTimeout(() => {
+                mobileNav.classList.add('active');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        });
+
+        // إغلاق القائمة
+        mobileNavClose.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+            setTimeout(() => {
+                mobileNav.style.display = 'none';
+            }, 300);
+            document.body.style.overflow = 'auto';
+        });
+
+        // إغلاق القائمة عند النقر على رابط
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                setTimeout(() => {
+                    mobileNav.style.display = 'none';
+                }, 300);
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // إغلاق القائمة عند النقر خارجها
+        document.addEventListener('click', (e) => {
+            if (!mobileNav.contains(e.target) && !mobileMenuBtn.contains(e.target) && mobileNav.classList.contains('active')) {
+                mobileNav.classList.remove('active');
+                setTimeout(() => {
+                    mobileNav.style.display = 'none';
+                }, 300);
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // تأثير التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // تأثير ظهور العناصر عند التمرير
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // مراقبة العناصر
+        document.querySelectorAll('.occasion-card, .feature-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.5s ease';
+            observer.observe(el);
+        });
+
+        // إضافة فعالية لأزرار إضافة إلى السلة
+        document.querySelectorAll('.btn-small-primary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const productName = this.closest('.occasion-card').querySelector('h3').textContent;
+                alert(`تم إضافة ${productName} إلى سلة التسوق!`);
+            });
+        });
+
+        // إنشاء كوكيز متحركة إضافية
+        function createFloatingCookie() {
+            const cookie = document.createElement('div');
+            cookie.className = 'decorative-cookie';
+            cookie.style.width = Math.random() * 20 + 15 + 'px';
+            cookie.style.height = cookie.style.width;
+            cookie.style.top = Math.random() * 100 + '%';
+            cookie.style.left = Math.random() * 100 + '%';
+            cookie.style.animationDelay = Math.random() * 5 + 's';
+            document.querySelector('.cookie-decoration').appendChild(cookie);
+        }
+
+        // إضافة بعض الكوكيز الإضافية
+        for (let i = 0; i < 3; i++) {
+            createFloatingCookie();
+        }
+
+        // منع التكبير/التصغير التلقائي على الجوال
+        document.addEventListener('touchstart', function(event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>

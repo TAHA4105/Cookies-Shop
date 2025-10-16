@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>كوكيزي - أطيب الكوكيز الطازجة</title>
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --light-pink: #FFB6C1;
+            --dark-pink: #FF1493;
+            --light-brown: #D2B48C;
+            --dark-brown: #8B4513;
+            --off-white: #FFF8F0;
+            --white: #FFFFFF;
+            --black: #000000;
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'El Messiri', sans-serif;
+        }
+        
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+            color: var(--black);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* تصميم الهيدر الجديد */
+        .floating-header {
+            position: fixed;
+            top: 15px;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            background: var(--off-white);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 10px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(255, 20, 147, 0.2);
+            border: 2px solid var(--light-pink);
+            animation: slideDown 1s ease;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-pink);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--dark-pink), var(--light-pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            color: white;
+            font-size: 1.2rem;
+            animation: rotate 10s linear infinite;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 25px;
+            transition: var(--transition);
+            position: relative;
+            font-size: 0.9rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--dark-pink);
+            background: rgba(255, 20, 147, 0.1);
+        }
+        
+        .nav-links a.active {
+            color: var(--dark-pink);
+            background: rgba(255, 20, 147, 0.15);
+        }
+
+        /* قائمة الهاتف - تظهر من الجهة المعاكسة (اليسار) */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-pink);
+            cursor: pointer;
+            padding: 5px;
+            transition: var(--transition);
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: -100%; /* تغيير من right إلى left */
+            width: 85%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--light-pink) 100%);
+            z-index: 999;
+            padding: 80px 20px 20px;
+            transition: var(--transition);
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.1); /* تغيير اتجاه الظل */
+            border-right: 2px solid var(--light-pink); /* تغيير من border-left إلى border-right */
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            left: 0; /* تغيير من right إلى left */
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 20px;
+            right: 20px; /* تغيير من left إلى right */
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-pink);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 1002;
+        }
+
+        .mobile-nav-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 15px 20px;
+            border-radius: 15px;
+            transition: var(--transition);
+            display: block;
+            text-align: right;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--light-pink);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-nav-links a:hover,
+        .mobile-nav-links a.active {
+            color: var(--dark-pink);
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateX(5px); /* تغيير اتجاه الحركة */
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.2);
+        }
+        
+        /* قسم الهيرو الجديد */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 15px 30px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--light-pink) 100%);
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero-text {
+            animation: fadeInRight 1.5s ease;
+            order: 2;
+        }
+        
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--dark-pink), var(--light-brown));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: var(--black);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--dark-pink), var(--light-pink));
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark-pink);
+            border: 2px solid var(--dark-pink);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 20, 147, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .hero-visual {
+            position: relative;
+            height: 300px;
+            animation: fadeInLeft 1.5s ease;
+            order: 1;
+        }
+        
+        .cookie-jar {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, var(--light-brown), var(--dark-brown));
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 
+                0 20px 60px rgba(139, 69, 19, 0.3),
+                inset 0 -10px 20px rgba(0,0,0,0.2),
+                inset 0 10px 20px rgba(255,255,255,0.5);
+            overflow: hidden;
+            border: 6px solid var(--light-pink);
+        }
+        
+        .cookie {
+            position: absolute;
+            background: var(--dark-brown);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .cookie:nth-child(1) { width: 40px; height: 40px; top: 20%; right: 20%; animation-delay: 0s; }
+        .cookie:nth-child(2) { width: 30px; height: 30px; top: 60%; right: 30%; animation-delay: 1s; }
+        .cookie:nth-child(3) { width: 50px; height: 50px; bottom: 20%; left: 20%; animation-delay: 2s; }
+        .cookie:nth-child(4) { width: 35px; height: 35px; top: 30%; left: 10%; animation-delay: 3s; }
+        .cookie:nth-child(5) { width: 30px; height: 30px; bottom: 40%; right: 10%; animation-delay: 4s; }
+        
+        .cookie::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--light-pink);
+            border-radius: 50%;
+            top: 20%;
+            right: 20%;
+        }
+        
+        /* قسم المميزات الجديد - تصميم مختلف */
+        .features-section {
+            padding: 60px 15px;
+            background: var(--off-white);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--dark-pink);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            color: var(--black);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .features-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(255, 20, 147, 0.1);
+            transition: var(--transition);
+            border-right: 4px solid var(--dark-pink);
+        }
+        
+        .feature-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 12px 40px rgba(255, 20, 147, 0.2);
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--dark-pink), var(--light-pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 6px 15px rgba(255, 20, 147, 0.3);
+        }
+        
+        .feature-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--dark-pink);
+        }
+        
+        .feature-text p {
+            color: var(--black);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .about-content {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(139, 69, 19, 0.1);
+            border: 3px solid var(--light-brown);
+        }
+        
+        .about-content h2 {
+            font-size: 1.8rem;
+            color: var(--dark-brown);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .about-content p {
+            color: var(--black);
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: var(--off-white);
+            border-radius: 15px;
+            border: 2px solid var(--light-pink);
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-pink);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--black);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        /* قسم المنتجات الجديد - 4 كروت في الشاشات الصغيرة */
+        .products-section {
+            padding: 60px 15px;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--light-pink) 100%);
+            position: relative;
+        }
+        
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(139, 69, 19, 0.2);
+            transition: var(--transition);
+            position: relative;
+            border: 3px solid var(--light-pink);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(139, 69, 19, 0.3);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--dark-pink);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(255, 20, 147, 0.3);
+            font-size: 0.9rem;
+        }
+        
+        .product-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-content {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .product-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--dark-pink);
+        }
+        
+        .product-content p {
+            color: var(--black);
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-brown);
+            margin-bottom: 15px;
+        }
+
+        .product-rating {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* قسم الأقسام الجديد - 4 كروت في الشاشات الصغيرة */
+        .categories-section {
+            padding: 60px 15px;
+            background: var(--off-white);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.2);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+            border: 3px solid var(--light-pink);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 69, 19, 0.3);
+        }
+
+        .category-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 20, 147, 0.8), rgba(255, 182, 193, 0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-overlay {
+            opacity: 1;
+        }
+
+        .category-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .category-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .category-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .category-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--dark-pink);
+        }
+
+        .category-info p {
+            color: var(--black);
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .category-arrow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--dark-pink), var(--light-pink));
+            color: white;
+            padding: 12px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border-radius: 0 0 20px 20px;
+            cursor: pointer;
+        }
+
+        .category-card:hover .category-arrow {
+            background: linear-gradient(135deg, var(--light-brown), var(--dark-pink));
+        }
+
+        .category-arrow i {
+            animation: bounce 2s infinite;
+        }
+        
+        /* الفوتر الجديد */
+        .footer {
+            background: linear-gradient(135deg, var(--dark-brown), var(--black));
+            color: white;
+            padding: 40px 15px 20px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--light-pink);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-pink);
+            padding-right: 8px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 182, 193, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        
+        .social-links a:hover {
+            background: var(--dark-pink);
+            transform: translateY(-3px);
+        }
+
+        /* صفحة المنتجات */
+        .products-page {
+            display: none;
+            padding: 100px 15px 40px;
+            background: var(--off-white);
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            color: var(--dark-pink);
+            margin-bottom: 15px;
+        }
+
+        .back-btn {
+            background: var(--light-pink);
+            color: var(--dark-pink);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+            font-size: 0.95rem;
+        }
+
+        .back-btn:hover {
+            background: var(--dark-pink);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* الرسوم المتحركة */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(8deg);
+            }
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+        
+        /* التعديلات للشاشات الصغيرة فقط - أقل من 768px */
+        @media (max-width: 767px) {
+            /* جعل 4 كروت في قسم المنتجات (كل كرتين بجانب بعض) */
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .product-card {
+                margin: 0;
+            }
+            
+            .product-content {
+                padding: 20px 15px;
+            }
+            
+            .product-content h3 {
+                font-size: 1.2rem;
+            }
+            
+            .product-content p {
+                font-size: 0.85rem;
+                margin-bottom: 12px;
+                -webkit-line-clamp: 2;
+            }
+            
+            .product-price {
+                font-size: 1.3rem;
+            }
+            
+            .btn {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            
+            /* جعل 4 كروت في قسم الأقسام (كل كرتين بجانب بعض) */
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .category-card {
+                margin: 0;
+            }
+            
+            .category-info {
+                padding: 15px;
+            }
+            
+            .category-info h3 {
+                font-size: 1.2rem;
+            }
+            
+            .category-info p {
+                font-size: 0.85rem;
+                -webkit-line-clamp: 2;
+            }
+            
+            /* تحسين القائمة في الهيدر للهواتف */
+            .mobile-nav-links {
+                gap: 12px;
+            }
+            
+            .mobile-nav-links a {
+                padding: 15px 12px;
+                font-size: 1rem;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.95);
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .mobile-nav-links a:hover {
+                transform: translateX(3px); /* تغيير اتجاه الحركة */
+                box-shadow: 0 6px 20px rgba(255, 20, 147, 0.2);
+            }
+        }
+        
+        /* التصميم المتجاوب - شاشات متوسطة */
+        @media (min-width: 768px) {
+            .floating-header {
+                top: 15px;
+                padding: 0 20px;
+            }
+            
+            .header-content {
+                padding: 15px 25px;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+            
+            .logo-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .nav-links a {
+                padding: 8px 16px;
+                font-size: 1rem;
+            }
+            
+            .hero-section {
+                padding: 100px 20px 50px;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 50px;
+                text-align: right;
+            }
+            
+            .hero-text {
+                order: 1;
+            }
+            
+            .hero-visual {
+                order: 2;
+                height: 400px;
+            }
+            
+            .cookie-jar {
+                width: 320px;
+                height: 320px;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .btn {
+                padding: 14px 30px;
+                font-size: 1.05rem;
+            }
+            
+            .features-section {
+                padding: 80px 20px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .features-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 50px;
+            }
+            
+            .feature-item {
+                padding: 25px;
+                gap: 20px;
+            }
+            
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .feature-text h3 {
+                font-size: 1.4rem;
+            }
+            
+            .about-content {
+                padding: 35px;
+            }
+            
+            .about-content h2 {
+                font-size: 2rem;
+            }
+            
+            .products-section {
+                padding: 80px 20px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 25px;
+            }
+            
+            .categories-section {
+                padding: 80px 20px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 25px;
+            }
+            
+            .footer {
+                padding: 50px 20px 25px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+        
+        /* التصميم المتجاوب - شاشات كبيرة */
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .nav-links {
+                display: flex;
+            }
+        }
+        
+        /* إخفاء القائمة العادية في الهاتف */
+        @media (max-width: 1023px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- الهيدر العائم -->
+    <header class="floating-header">
+        <div class="header-content">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-cookie-bite"></i>
+                </div>
+                كوكيزي
+            </a>
+            <nav class="nav-links">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#features">لماذا تختارنا</a></li>
+                <li><a href="#products">المنتجات</a></li>
+                <li><a href="#categories">الأقسام</a></li>
+                <li><a href="#delivery">التوصيل</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </nav>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- قائمة الهاتف - تظهر من الجهة المعاكسة (اليسار) -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-nav-links">
+            <li><a href="#home" class="active">الرئيسية</a></li>
+            <li><a href="#features">لماذا تختارنا</a></li>
+            <li><a href="#products">المنتجات</a></li>
+            <li><a href="#categories">الأقسام</a></li>
+            <li><a href="#delivery">التوصيل</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="home-page">
+        <!-- قسم الهيرو -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">أطيب الكوكيز<br>الطازجة!</h1>
+                    <p class="hero-subtitle">
+                        استمتع بتجربة فريدة من كوكيز مصنوع يدوياً بأفضل المكونات الطبيعية. 
+                        اختر من بين تشكيلتنا الواسعة أو صمم كوكيزك الخاص.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="#products" class="btn btn-primary">
+                            <i class="fas fa-shopping-cart"></i>
+                            اطلب الآن
+                        </a>
+                        <a href="#categories" class="btn btn-secondary">
+                            <i class="fas fa-eye"></i>
+                            شاهد المنتجات
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="cookie-jar">
+                        <div class="cookie"></div>
+                        <div class="cookie"></div>
+                        <div class="cookie"></div>
+                        <div class="cookie"></div>
+                        <div class="cookie"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المميزات الجديد -->
+        <section id="features" class="features-section">
+            <div class="section-title">
+                <h2>لماذا تختار كوكيزي؟</h2>
+                <p>اكتشف ما يميزنا عن الآخرين</p>
+            </div>
+            <div class="features-container">
+                <div class="features-content">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>مكونات طبيعية</h3>
+                            <p>نستخدم فقط أفضل المكونات الطبيعية الطازجة بدون أي إضافات صناعية أو مواد حافظة</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>توصيل سريع</h3>
+                            <p>توصيل خلال 24 ساعة مع الحفاظ على نضارة الكوكيز وجودتها، نضمن وصولها طازجة</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>تصميم مخصص</h3>
+                            <p>صمم كوكيزك الخاص بنكهات وتصاميم تناسب مناسباتك الخاصة وأذواقك المميزة</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>جودة مضمونة</h3>
+                            <p>نلتزم بأعلى معايير الجودة في التصنيع والتغليف لضمان رضاك التام عن منتجاتنا</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <h2>عن كوكيزي</h2>
+                    <p>نحن فريق متخصص في صناعة أطيب وأشهى الكوكيز منذ أكثر من 10 سنوات. بدأنا برؤية بسيطة وهي تقديم تجربة فريدة لعشاق الحلويات من خلال كوكيز طازج ومميز.</p>
+                    <p>نفتخر بأننا نستخدم فقط المكونات الطبيعية عالية الجودة، ونتعاون مع أفضل المزارعين والموردين لضمان الحصول على أفضل النكهات والمذاقات.</p>
+                    <p>رسالتنا هي نشر السعادة من خلال كل قضمة كوكيز، ونسعى دائماً لتقديم الأفضل لعملائنا الكرام.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">سنوات من الخبرة</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">50,000+</div>
+                            <div class="stat-label">عميل سعيد</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">25+</div>
+                            <div class="stat-label">نوع مختلف</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">رضا العملاء</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المنتجات - 4 كروت في الشاشات الصغيرة -->
+        <section id="products" class="products-section">
+            <div class="section-title">
+                <h2>أفضل منتجاتنا</h2>
+                <p>اكتشف تشكيلتنا الأكثر طلباً من الكوكيز اللذيذة</p>
+            </div>
+            <div class="products-container">
+                <div class="products-grid">
+                    <!-- المنتج الأول -->
+                    <div class="product-card" onclick="showProduct('family-box')">
+                        <div class="product-badge">الأكثر مبيعاً</div>
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-content">
+                            <h3>بوكس العائلة المميز</h3>
+                            <p>مجموعة متنوعة من أفضل الكوكيز للعائلة بأكملها، يحتوي على 24 قطعة بنكهات مختلفة</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                (4.9)
+                            </div>
+                            <div class="product-price">75 ر.س</div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-cart-plus"></i>
+                                أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- المنتج الثاني -->
+                    <div class="product-card" onclick="showProduct('chocolate-cookie')">
+                        <div class="product-badge">الأفضل تقييماً</div>
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1574085733277-851d9d856a3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-content">
+                            <h3>كوكيز الشوكولاتة الفاخرة</h3>
+                            <p>شوكولاتة بلجيكية غنية مع قطع كوكيز مقرمشة، تجربة لا تُنسى لعشاق الشوكولاتة</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                (4.7)
+                            </div>
+                            <div class="product-price">55 ر.س</div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-cart-plus"></i>
+                                أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- المنتج الثالث -->
+                    <div class="product-card" onclick="showProduct('custom-design')">
+                        <div class="product-badge">حصري</div>
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-content">
+                            <h3>التصميم الفاخر المخصص</h3>
+                            <p>صمم كوكيزك الخاص بنكهاتك المفضلة وتصاميمك الشخصية، مثالي للمناسبات الخاصة</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                (5.0)
+                            </div>
+                            <div class="product-price">120 ر.س</div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-cart-plus"></i>
+                                أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- المنتج الرابع -->
+                    <div class="product-card" onclick="showProduct('special-occasion')">
+                        <div class="product-badge">جديد</div>
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1559620192-032c4bc4674e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="product-content">
+                            <h3>بوكس المناسبات الخاصة</h3>
+                            <p>تصميم فاخر للاحتفالات والأعياد، مع نكهات حصرية وتغليف مميز يناسب المناسبات</p>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                (4.8)
+                            </div>
+                            <div class="product-price">95 ر.س</div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-cart-plus"></i>
+                                أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الأقسام الجديد - 4 كروت في الشاشات الصغيرة -->
+        <section id="categories" class="categories-section">
+            <div class="section-title">
+                <h2>أقسام المتجر</h2>
+                <p>اكتشف مجموعتنا المتنوعة من الكوكيز المناسبة لكل المناسبات</p>
+            </div>
+            <div class="categories-grid">
+                <!-- قسم البوكسات العائلية -->
+                <div class="category-card" onclick="showCategory('family-boxes')">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1559620192-032c4bc4674e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                        <div class="category-overlay">
+                            <a href="Family-Box.html" class="category-link" onclick="event.stopPropagation(); showCategory('family-boxes')">
+                                <i class="fas fa-arrow-left"></i>
+                                تصفح القسم
+                            </a>
+                        </div>
+                    </div>
+                    <div class="category-info">
+                        <h3>البوكسات العائلية</h3>
+                        <p>مجموعات كوكيز متنوعة تناسب العائلة بأكملها، بتصميمات مبتكرة ونكهات تلبي جميع الأذواق</p>
+                    </div>
+                    <div class="category-arrow" onclick="showCategory('family-boxes')">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                </div>
+
+                <!-- قسم المناسبات -->
+                <div class="category-card" onclick="showCategory('occasions')">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1514517220017-8ce97a34a7b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                        <div class="category-overlay">
+                            <a href="Cookies-for-occasions.html" class="category-link" onclick="event.stopPropagation(); showCategory('occasions')">
+                                <i class="fas fa-arrow-left"></i>
+                                تصفح القسم
+                            </a>
+                        </div>
+                    </div>
+                    <div class="category-info">
+                        <h3>كوكيز المناسبات</h3>
+                        <p>كوكيز مخصص للأعياد والاحتفالات، بتصميمات احتفالية فريدة تناسب كل مناسبة خاصة</p>
+                    </div>
+                    <div class="category-arrow" onclick="showCategory('occasions')">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                </div>
+
+                <!-- قسم التصميم المخصص -->
+                <div class="category-card" onclick="showCategory('custom-designs')">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                        <div class="category-overlay">
+                            <a href="#" class="category-link" onclick="event.stopPropagation(); showCategory('custom-designs')">
+                                <i class="fas fa-arrow-left"></i>
+                                تصفح القسم
+                            </a>
+                        </div>
+                    </div>
+                    <div class="category-info">
+                        <h3>التصميم المخصص</h3>
+                        <p>صمم كوكيزك الخاص بنكهاتك المفضلة وتصاميمك الشخصية، مع إضافة رسائل وشعارات مخصصة</p>
+                    </div>
+                    <div class="category-arrow" onclick="showCategory('custom-designs')">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                </div>
+
+                <!-- قسم الهدايا -->
+                <div class="category-card" onclick="showCategory('gifts')">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1550617931-e17a7b70dce2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                        <div class="category-overlay">
+                            <a href="#" class="category-link" onclick="event.stopPropagation(); showCategory('gifts')">
+                                <i class="fas fa-arrow-left"></i>
+                                تصفح القسم
+                            </a>
+                        </div>
+                    </div>
+                    <div class="category-info">
+                        <h3>بوكسات الهدايا</h3>
+                        <p>بوكسات فاخرة مصممة خصيصاً للهدايا، مع تغليف مميز يناسب مختلف المناسبات والاحتفالات</p>
+                    </div>
+                    <div class="category-arrow" onclick="showCategory('gifts')">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفوتر -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>كوكيزي</h3>
+                    <p>نقدم لكم أطيب الكوكيز الطازجة المصنوعة يدوياً بأفضل المكونات الطبيعية.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-snapchat"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#features">لماذا تختارنا</a></li>
+                        <li><a href="#products">منتجاتنا</a></li>
+                        <li><a href="#categories">الأقسام</a></li>
+                        <li><a href="#delivery">التوصيل</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>معلومات الاتصال</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، السعودية</li>
+                        <li><i class="fas fa-phone"></i> +966 50 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@cookizy.com</li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+
+    <script>
+        // التحكم في قائمة الهاتف
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavClose = document.querySelector('.mobile-nav-close');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-links a');
+
+        // فتح القائمة
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.style.display = 'block';
+            setTimeout(() => {
+                mobileNav.classList.add('active');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        });
+
+        // إغلاق القائمة
+        mobileNavClose.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+            setTimeout(() => {
+                mobileNav.style.display = 'none';
+            }, 500);
+            document.body.style.overflow = 'auto';
+        });
+
+        // إغلاق القائمة عند النقر على رابط
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                setTimeout(() => {
+                    mobileNav.style.display = 'none';
+                }, 500);
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // إغلاق القائمة عند النقر خارجها
+        document.addEventListener('click', (e) => {
+            if (!mobileNav.contains(e.target) && !mobileMenuBtn.contains(e.target) && mobileNav.classList.contains('active')) {
+                mobileNav.classList.remove('active');
+                setTimeout(() => {
+                    mobileNav.style.display = 'none';
+                }, 500);
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // تأثير التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // تأثير ظهور العناصر عند التمرير
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // مراقبة العناصر
+        document.querySelectorAll('.feature-card, .product-card, .category-card, .feature-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // وظائف التنقل بين الصفحات
+        function showCategory(category) {
+            const titles = {
+                'family-boxes': 'البوكسات العائلية',
+                'occasions': 'كوكيز المناسبات', 
+                'custom-designs': 'التصميم المخصص',
+                'gifts': 'بوكسات الهدايا'
+            };
+
+            const descriptions = {
+                'family-boxes': 'اكتشف تشكيلتنا المميزة من البوكسات العائلية',
+                'occasions': 'كوكيز مخصصة لكل المناسبات الخاصة',
+                'custom-designs': 'صمم كوكيزك الخاص حسب رغبتك',
+                'gifts': 'بوكسات فاخرة للهدايا والمناسبات'
+            };
+
+            document.getElementById('page-title').textContent = titles[category];
+            document.getElementById('page-description').textContent = descriptions[category];
+            
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('products-page').style.display = 'block';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showProduct(product) {
+            const titles = {
+                'family-box': 'بوكس العائلة المميز',
+                'chocolate-cookie': 'كوكيز الشوكولاتة الفاخرة',
+                'custom-design': 'التصميم الفاخر المخصص',
+                'special-occasion': 'بوكس المناسبات الخاصة'
+            };
+
+            document.getElementById('page-title').textContent = titles[product];
+            document.getElementById('page-description').textContent = 'تفاصيل المنتج المميز';
+            
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('products-page').style.display = 'block';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBack() {
+            document.getElementById('products-page').style.display = 'none';
+            document.getElementById('home-page').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // إضافة فعالية لأزرار إضافة إلى السلة
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            if (btn.textContent.includes('أضف للسلة')) {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productName = this.closest('.product-card').querySelector('h3').textContent;
+                    alert(`تم إضافة ${productName} إلى سلة التسوق!`);
+                });
+            }
+        });
+
+        // إنشاء كوكيز متحركة إضافية
+        function createFloatingCookie() {
+            const cookie = document.createElement('div');
+            cookie.className = 'cookie';
+            cookie.style.width = Math.random() * 20 + 15 + 'px';
+            cookie.style.height = cookie.style.width;
+            cookie.style.top = Math.random() * 100 + '%';
+            cookie.style.left = Math.random() * 100 + '%';
+            cookie.style.animationDelay = Math.random() * 5 + 's';
+            document.querySelector('.cookie-jar').appendChild(cookie);
+        }
+
+        // إضافة بعض الكوكيز الإضافية
+        for (let i = 0; i < 3; i++) {
+            createFloatingCookie();
+        }
+
+        // منع التكبير/التصغير التلقائي على الجوال
+        document.addEventListener('touchstart', function(event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
